@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Paragraph Assignment</title>
+</head>
+<body>
+
+  <h2>Paragraph Adder & Remover</h2>
+
+  <!-- 
+    Button to add a new paragraph inside the container div.
+  -->
+  <button id="addParaBtn">Add Paragraph</button>
+
+  <!-- 
+    Button to remove the last-added paragraph.
+  -->
+  <button id="removeParaBtn">Remove Last Paragraph</button>
+
+  <!-- 
+    Paragraphs will be added here using appendChild().
+  -->
+  <div id="container" style="margin-top:20px;"></div>
+
+
+  <script>
+    // Get reference to the container div
+    const container = document.getElementById("container");
+
+    // Get reference to both buttons
+    const addBtn = document.getElementById("addParaBtn");
+    const removeBtn = document.getElementById("removeParaBtn");
+
+    /**
+     * ADDING A PARAGRAPH
+     * Steps:
+     * 1. Create <p> tag using createElement()
+     * 2. Add text to it using textContent
+     * 3. Insert the <p> into the container using appendChild()
+     */
+    addBtn.addEventListener("click", function () {
+      const para = document.createElement("p");   // Step 1
+      para.textContent = "This is a new paragraph."; // Step 2
+      container.appendChild(para); // Step 3
+    });
+
+    /**
+     * REMOVING THE LAST PARAGRAPH
+     * Steps:
+     * 1. Check if container has any child
+     * 2. Remove the last child using removeChild()
+     */
+    removeBtn.addEventListener("click", function () {
+      if (container.lastChild) {             // Step 1
+        container.removeChild(container.lastChild);  // Step 2
+      }
+    });
+  </script>
+
+</body>
+</html>
